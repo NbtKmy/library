@@ -2,7 +2,6 @@
 <!-- teaser-Name "neuerscheinungen" (DE) oder "neuerscheinungen_en" (EN) -->
 
 <div id="erwerbungsListe_Geschichte">
-            <div class="link 1 900"></div>
             <div class="link 1 930"></div>
             <div class="link 1 949.4"></div>
             <div class="link 1 940"></div>
@@ -23,7 +22,7 @@ function Neuerwerbung_Geschichte(mon, lang, ddc) {
     var SuchstringUB3 = "OEGMON-";
     // Prefix für den ZB-Bestand ist faklutativ
     // Wenn ZB-Bestand aufgelistet werden soll
-    var SuchstringZB = "Z01SE";
+    var SuchstringZB = "Z01FE";
     var SuchstringDDC = ddc; 
     
     // Datum heute
@@ -46,14 +45,14 @@ function Neuerwerbung_Geschichte(mon, lang, ddc) {
     // Monat festlegen
     if (lang === "en"){
         var monate = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-        var fach = ["History", "History of the ancient world", "History of Switzerland", "History of Europe", "History of Asia", "History of Africa", "History of North America", "History of South America"];
-        var linkPart1 = "https://uzb.swisscovery.ch/discovery/search?tab=LibraryCatalog&search_scope=MyInstitution&vid=41SLSP_UZB:UZB&lang=en&offset=0&query=any,contains,";
+        var fach = ["History of the ancient world", "History of Switzerland", "History of Europe", "History of Asia", "History of Africa", "History of North America", "History of South America"];
+        var linkPart1 = "https://uzb.swisscovery.ch/discovery/search?lang=en&query=any,contains,";
         var ancContents = '<li><a href="https://www.ub.uzh.ch/en/contact/anschaffungsvorschlag.html" target="_blank" rel="noopener noreferrer">Acquisition proposal</a></li>';
         
     } else {
         var monate = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
-        var fach = ["Geschichtswissenschaft", "Alte Geschichte", "Geschichte der Schweiz", "Geschichte Europas", "Geschichte Asiens", "Geschichte Afrikas", "Geschichte Nordamerikas", "Geschichte Südamerikas"];
-        var linkPart1 = "https://uzb.swisscovery.ch/discovery/search?tab=LibraryCatalog&search_scope=MyInstitution&vid=41SLSP_UZB:UZB&offset=0&query=any,contains,";
+        var fach = ["Alte Geschichte", "Geschichte der Schweiz", "Geschichte Europas", "Geschichte Asiens", "Geschichte Afrikas", "Geschichte Nordamerikas", "Geschichte Südamerikas"];
+        var linkPart1 = "https://uzb.swisscovery.ch/discovery/search?query=any,contains,";
         var ancContents = '<li><a href="https://www.ub.uzh.ch/de/contact/anschaffungsvorschlag.html" target="_blank" rel="noopener noreferrer">Acquisition proposal</a></li>';
         
     }
@@ -74,7 +73,7 @@ function Neuerwerbung_Geschichte(mon, lang, ddc) {
     let SuchstringUB1Monat = SuchstringUB1 + Jahr + xm_string + "*,AND&query=lds56,contains," + SuchstringDDC + ",OR&query=any,contains,";
     let SuchstringUB2Monat = SuchstringUB2 + Jahr + xm_string + "*,AND&query=lds56,contains," + SuchstringDDC;
     let SuchstringZBMonat = SuchstringZB + Jahr + xm_string + "*,AND&query=lds56,contains," + SuchstringDDC + ",OR&query=any,contains,";
-    let linkMonat = linkPart1 + SuchstringZBMonat + SuchstringUB1Monat + SuchstringUB2Monat + "&mode=advanced";
+    let linkMonat = linkPart1 + SuchstringZBMonat + SuchstringUB1Monat + SuchstringUB2Monat + "&pfilter=rtype,exact,books,AND&tab=41SLSP_UZB_DN&search_scope=DiscoveryNetwork&vid=41SLSP_UZB:UZB&mode=advanced&offset=0";
 
     // Liste für das Jahr
     let SuchstringUB1Jahr = SuchstringUB1 + Jahr + "*,AND&query=lds56,contains," + SuchstringDDC + ",OR&query=any,contains,";
@@ -84,29 +83,26 @@ function Neuerwerbung_Geschichte(mon, lang, ddc) {
 
     let Bereichsbezeichnung;
     switch(ddc){
-        case "900":
+        case "930":
             Bereichsbezeichnung = fach[0];
             break;
-        case "930":
+        case "949.4":
             Bereichsbezeichnung = fach[1];
             break;
-        case "949.4":
+        case "940":
             Bereichsbezeichnung = fach[2];
             break;
-        case "940":
+        case "950":
             Bereichsbezeichnung = fach[3];
             break;
-        case "950":
+        case "960":
             Bereichsbezeichnung = fach[4];
             break;
-        case "960":
+        case "970":
             Bereichsbezeichnung = fach[5];
             break;
-        case "970":
-            Bereichsbezeichnung = fach[6];
-            break;
         case "980":
-            Bereichsbezeichnung = fach[7];
+            Bereichsbezeichnung = fach[6];
             break;
     }
     
@@ -149,14 +145,15 @@ document.addEventListener("DOMContentLoaded", function() {
     let contentsBibMonth = '';
     let contentsBibYear = '';
     const bibliotheken = ['UB Geschichte', 'UB Osteuropäische Geschichte', 'Sozial- und Wirtschaftsgeschichte', 'Zentralbibliothek']
+    const zb_ddcs = "&query=any,contains,900%20OR%20930%20OR%20940%20OR%20949.4%20OR%20950%20OR%20960%20OR%20970%20OR%20980%20OR%20990,AND";
     for (let i = 0; i < bibliotheken.length; i++) {
         let linkMonth, linkYear;
         if (i < 3) {
             linkMonth = return_arr[11] + return_arr[i + 7] + return_arr[5] + return_arr[6] + '*&mode=advanced';
             linkYear = return_arr[11] + return_arr[i + 7] + return_arr[5] + '*&mode=advanced';
         } else {
-            linkMonth = return_arr[11] + return_arr[i + 7] + return_arr[5] + return_arr[6] + '*,AND&query=lds56,contains,9*,NOT&query=lds56,contains,91*&mode=advanced';
-            linkYear = return_arr[11] + return_arr[i + 7] + return_arr[5] + '*,AND&query=lds56,contains,9*,NOT&query=lds56,contains,91*&mode=advanced';
+            linkMonth = return_arr[11] + return_arr[i + 7] + return_arr[5] + return_arr[6] + '*,AND&' + zb_ddcs + '&pfilter=rtype,exact,books,AND&tab=41SLSP_UZB_DN&search_scope=DiscoveryNetwork&vid=41SLSP_UZB:UZB&mode=advanced&offset=0';
+            linkYear = return_arr[11] + return_arr[i + 7] + return_arr[5] + '*,AND&' + zb_ddcs + '&pfilter=rtype,exact,books,AND&tab=41SLSP_UZB_DN&search_scope=DiscoveryNetwork&vid=41SLSP_UZB:UZB&mode=advanced&offset=0';
         }
         
         contentsBibMonth += '<li><a href=' + linkMonth + ' target="_blank" rel="noopener noreferrer">' + bibliotheken[i] + '</a></li>';
