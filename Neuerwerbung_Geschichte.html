@@ -17,16 +17,16 @@ function Neuerwerbung_Geschichte(mon, lang, ddc) {
     
     // Sucheinstellung 
     // Prefix von Suchstring für den UB-Bestand. Das Prefix für die UB ist obligatorisch
-    var SuchstringUB1 = "UHS-";
-    var SuchstringUB2 = "UFSW-";
-    var SuchstringUB3 = "OEGMON-";
+    const SuchstringUB1 = "UHS-";
+    const SuchstringUB2 = "UFSW-";
+    const SuchstringUB3 = "OEGMON-";
     // Prefix für den ZB-Bestand ist faklutativ
     // Wenn ZB-Bestand aufgelistet werden soll
-    var SuchstringZB = "Z01FE";
-    var SuchstringDDC = ddc; 
+    const SuchstringZB = "Z01FE";
+    const SuchstringDDC = ddc; 
     
     // Datum heute
-    const d = new Date(Date.now());
+    const d = new Date();
     const Datum = d.toISOString();
     // ISO-String z.B. "2022-02-18T13:38:17.783Z"
     let Jahr = Datum.slice(0,4);
@@ -41,19 +41,19 @@ function Neuerwerbung_Geschichte(mon, lang, ddc) {
     //  Letzter Monat
     const mnum = Number(Monat);
     //const lm = mnum -1
-    
+    let monate, fach, linkPart1, ancContents;
     // Monat festlegen
     if (lang === "en"){
-        var monate = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-        var fach = ["History of the ancient world", "History of Switzerland", "History of Europe", "History of Asia", "History of Africa", "History of North America", "History of South America"];
-        var linkPart1 = "https://uzb.swisscovery.ch/discovery/search?lang=en&query=any,contains,";
-        var ancContents = '<li><a href="https://www.ub.uzh.ch/en/contact/anschaffungsvorschlag.html" target="_blank" rel="noopener noreferrer">Acquisition proposal</a></li>';
+        monate = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        fach = ["History of the ancient world", "History of Switzerland", "History of Europe", "History of Asia", "History of Africa", "History of North America", "History of South America"];
+        linkPart1 = "https://uzb.swisscovery.ch/discovery/search?lang=en&query=any,contains,";
+        ancContents = '<li><a href="https://www.ub.uzh.ch/en/contact/anschaffungsvorschlag.html" target="_blank" rel="noopener noreferrer">Acquisition proposal</a></li>';
         
     } else {
-        var monate = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
-        var fach = ["Alte Geschichte", "Geschichte der Schweiz", "Geschichte Europas", "Geschichte Asiens", "Geschichte Afrikas", "Geschichte Nordamerikas", "Geschichte Südamerikas"];
-        var linkPart1 = "https://uzb.swisscovery.ch/discovery/search?query=any,contains,";
-        var ancContents = '<li><a href="https://www.ub.uzh.ch/de/contact/anschaffungsvorschlag.html" target="_blank" rel="noopener noreferrer">Acquisition proposal</a></li>';
+        monate = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+        fach = ["Alte Geschichte", "Geschichte der Schweiz", "Geschichte Europas", "Geschichte Asiens", "Geschichte Afrikas", "Geschichte Nordamerikas", "Geschichte Südamerikas"];
+        linkPart1 = "https://uzb.swisscovery.ch/discovery/search?query=any,contains,";
+        ancContents = '<li><a href="https://www.ub.uzh.ch/de/contact/anschaffungsvorschlag.html" target="_blank" rel="noopener noreferrer">Acquisition proposal</a></li>';
         
     }
     
@@ -70,16 +70,15 @@ function Neuerwerbung_Geschichte(mon, lang, ddc) {
     let xm_string;
     
     xm_string = ("0" + xm).slice(-2);
-    let SuchstringUB1Monat = SuchstringUB1 + Jahr + xm_string + "*,AND&query=lds56,contains," + SuchstringDDC + ",OR&query=any,contains,";
-    let SuchstringUB2Monat = SuchstringUB2 + Jahr + xm_string + "*,AND&query=lds56,contains," + SuchstringDDC;
-    let SuchstringZBMonat = SuchstringZB + Jahr + xm_string + "*,AND&query=lds56,contains," + SuchstringDDC + ",OR&query=any,contains,";
-    let linkMonat = linkPart1 + SuchstringZBMonat + SuchstringUB1Monat + SuchstringUB2Monat + "&pfilter=rtype,exact,books,AND&tab=41SLSP_UZB_DN&search_scope=DiscoveryNetwork&vid=41SLSP_UZB:UZB&mode=advanced&offset=0";
+    const link_suffix = ",AND&pfilter=rtype,exact,books,AND&tab=41SLSP_UZB_DN&search_scope=DiscoveryNetwork&vid=41SLSP_UZB:UZB&mode=advanced&offset=0";
+    // Liste für den Monat
+    let SuchstringUBZBMonat = SuchstringUB1 + Jahr + xm_string + "*%20OR%20" + SuchstringZB + Jahr + xm_string + "*,AND&query=lds56,contains," + SuchstringDDC;
+    let linkMonat = linkPart1 + SuchstringUBZBMonat + link_suffix;
+
 
     // Liste für das Jahr
-    let SuchstringUB1Jahr = SuchstringUB1 + Jahr + "*,AND&query=lds56,contains," + SuchstringDDC + ",OR&query=any,contains,";
-    let SuchstringUB2Jahr = SuchstringUB2 + Jahr + "*,AND&query=lds56,contains," + SuchstringDDC;
-    let SuchstringZBJahr = SuchstringZB + Jahr + "*,AND&query=lds56,contains," + SuchstringDDC + ",OR&query=any,contains,";
-    let linkJahr = linkPart1 + SuchstringZBJahr + SuchstringUB1Jahr + SuchstringUB2Jahr + "&mode=advanced";
+    let SuchstringUBZBJahr = SuchstringUB1 + Jahr + "*%20OR%20" + SuchstringZB + Jahr + "*,AND&query=lds56,contains," + SuchstringDDC;
+    let linkJahr = linkPart1 + SuchstringUBZBJahr + link_suffix;
 
     let Bereichsbezeichnung;
     switch(ddc){
@@ -106,7 +105,7 @@ function Neuerwerbung_Geschichte(mon, lang, ddc) {
             break;
     }
     
-    return_arr = [linkMonat, monatString, ancContents, linkJahr, Bereichsbezeichnung, Jahr, xm_string, SuchstringUB1, SuchstringUB3, SuchstringUB2, SuchstringZB, linkPart1];
+    const return_arr = [linkMonat, monatString, ancContents, linkJahr, Bereichsbezeichnung, Jahr, xm_string, SuchstringUB1, SuchstringUB3, SuchstringUB2, SuchstringZB, linkPart1, link_suffix];
     return return_arr;
 }
 
@@ -117,14 +116,18 @@ document.addEventListener("DOMContentLoaded", function() {
     let lang = document.documentElement.lang;
     
     // Links für thematische Aufteilung
-    let contentsListeMonth, contentsListeYear, contentsAll, headlineMonth, headlineYear;
+    let contentsListeMonth, contentsListeYear, contentsAll, headlineMonth, headlineYear, return_arr;
     ancElments.forEach(function(el) {
       let mon = Number(el.classList[1]);
       let ddc = el.classList[2];
-      let return_arr = Neuerwerbung_Geschichte(mon, lang, ddc);
+      return_arr = Neuerwerbung_Geschichte(mon, lang, ddc);
   
       headlineMonth = return_arr[1];
-      headlineYear = "Ganzes " + return_arr[5];
+      if (lang === "en") {
+        headlineYear = return_arr[5];
+      } else {
+        headlineYear = "Ganzes " + return_arr[5];
+      }
   
       let text1 = return_arr[4];
   
@@ -145,15 +148,16 @@ document.addEventListener("DOMContentLoaded", function() {
     let contentsBibMonth = '';
     let contentsBibYear = '';
     const bibliotheken = ['UB Geschichte', 'UB Osteuropäische Geschichte', 'Sozial- und Wirtschaftsgeschichte', 'Zentralbibliothek']
-    const zb_ddcs = "&query=any,contains,900%20OR%20930%20OR%20940%20OR%20949.4%20OR%20950%20OR%20960%20OR%20970%20OR%20980%20OR%20990,AND";
+    const zb_ddcs = "&query=lds56,contains,900%20OR%20930%20OR%20940%20OR%20949.4%20OR%20950%20OR%20960%20OR%20970%20OR%20980%20OR%20990";
+    const link_suffix = return_arr[12];
     for (let i = 0; i < bibliotheken.length; i++) {
         let linkMonth, linkYear;
         if (i < 3) {
-            linkMonth = return_arr[11] + return_arr[i + 7] + return_arr[5] + return_arr[6] + '*&mode=advanced';
-            linkYear = return_arr[11] + return_arr[i + 7] + return_arr[5] + '*&mode=advanced';
+            linkMonth = return_arr[11] + return_arr[i + 7] + return_arr[5] + return_arr[6] + "*" + link_suffix;
+            linkYear = return_arr[11] + return_arr[i + 7] + return_arr[5] + "*" + link_suffix;
         } else {
-            linkMonth = return_arr[11] + return_arr[i + 7] + return_arr[5] + return_arr[6] + '*,AND&' + zb_ddcs + '&pfilter=rtype,exact,books,AND&tab=41SLSP_UZB_DN&search_scope=DiscoveryNetwork&vid=41SLSP_UZB:UZB&mode=advanced&offset=0';
-            linkYear = return_arr[11] + return_arr[i + 7] + return_arr[5] + '*,AND&' + zb_ddcs + '&pfilter=rtype,exact,books,AND&tab=41SLSP_UZB_DN&search_scope=DiscoveryNetwork&vid=41SLSP_UZB:UZB&mode=advanced&offset=0';
+            linkMonth = return_arr[11] + return_arr[i + 7] + return_arr[5] + return_arr[6] + '*,AND' + zb_ddcs + link_suffix;
+            linkYear = return_arr[11] + return_arr[i + 7] + return_arr[5] + '*,AND' + zb_ddcs + link_suffix;
         }
         
         contentsBibMonth += '<li><a href=' + linkMonth + ' target="_blank" rel="noopener noreferrer">' + bibliotheken[i] + '</a></li>';
